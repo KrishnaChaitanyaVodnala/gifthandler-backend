@@ -107,4 +107,8 @@ app.get('/event/:id', async (req, res) => {
     }
 });
 
+app.get("/", (req, res) => {
+    res.status(200).send("GiftHandler Backend is running");
+});
+
 app.listen(process.env.PORT || 3000, () => console.log('Running on port 3000'));
