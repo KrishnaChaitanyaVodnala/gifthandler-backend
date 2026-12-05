@@ -81,8 +81,8 @@ app.get('/events', async (req, res) => {
         const user = await db.collection('UserAccounts').findOne({ username });
         if (!user) return res.json({ success: false });
 
-        const eventIds = user.events || [];
-        const events = [];
+        const eventIds = user.events || []; // Has Event Ids
+        const events = []; // To get Event id and name combinedly as each element
         for (const id of eventIds) {
             const ev = await db.collection('Events').findOne({ _id: id });
             if (ev) events.push({ id: ev._id.toString(), name: ev.name });
